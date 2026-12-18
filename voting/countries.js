@@ -175,7 +175,7 @@ const DROPDOWN_MAIN = {
     "om": "Oman",
     "pk": "Pakistan",
     "pw": "Palau",
-    "ps": "Palestinian Territories",
+    "ps": "Palestine",
     "pa": "Panama",
     "pg": "Papua New Guinea",
     "py": "Paraguay",
