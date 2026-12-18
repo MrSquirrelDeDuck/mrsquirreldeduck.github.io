@@ -18,7 +18,7 @@ const SONG_LIST = [
     {name:'I\'ll sleep while you drive',artist:'Luvleelou',country:'vo',submitter:'POM',code:'POM14'},
     {name:'SAME LA',artist:'Tiffany Day',country:'cn',submitter:'POM',code:'POM15'},
     {name:'Saturday Nights',artist:'INOHA',country:'ph',submitter:'POM',code:'POM16'},
-    {name:'Earnest Rap',artist:'Lisa Gilroy',country:'us',submitter:'POM',code:'POM17'},
+    {name:'Earnest Rap (clip)',artist:'Lisa Gilroy',country:'us',submitter:'POM',code:'POM17'},
     {name:'Televators',artist:'The Mars Volta',country:'br',submitter:'POM',code:'POM18'},
     {name:'heal',artist:'driftcat',country:'vi',submitter:'POM',code:'POM19'},
     {name:'Within Attraction',artist:'Yanni',country:'gr',submitter:'POM',code:'POM20'},
