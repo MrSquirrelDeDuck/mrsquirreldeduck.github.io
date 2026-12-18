@@ -189,7 +189,6 @@ const DROPDOWN_MAIN = {
     "re": "Réunion",
     "ro": "Romania",
     "ru": "Russia",
-    "ru": "Russia",
     "rw": "Rwanda",
     "ws": "Samoa",
     "sm": "San Marino",
