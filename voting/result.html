@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title class="add-edition">EVL E$(edition) Voting</title>
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <div id="main-page">
+        <div class="col" id="outline">
+            <div class="centered">
+                <h1 class="add-edition">Thank you for voting!</h1>
+            </div>
+            <div class="centered pad-top">
+                <p class="add-edition">Your vote for edition $(edition) has, hopefully, been recorded!</p>
+                <p>Results will be, if the apocalypse doesn't</p>
+                <p>happen, within 0 to 5 weeks!</p>
+                <br>
+                <p>If you would like something in the meantime,</p>
+                <p>click the button below to go to a random song.</p>
+                <br>
+                <button onclick="randomSong();">Random song</button>
+            </div>
+        </div>
+        <div id="page-outline"></div>
+    </div>
+</html>
+<script src="data.js"></script>
+<script src="core.js"></script>
+<script>
+function randomSong() {
+    const songList = [
+        "https://youtu.be/dQw4w9WgXcQ",
+        "https://youtu.be/bOtdr72fUkM",
+        "https://youtu.be/wWLhrHVySgA",
+        "https://youtu.be/StcZplPfKJc",
+        "https://youtu.be/q8SbeHhNR9k",
+        "https://youtu.be/knIdltn-uf4",
+        "https://youtu.be/zlY3wEYhg28"
+    ]
+    document.location.href = songList[Math.floor(Math.random() * songList.length)];
+}
+</script>

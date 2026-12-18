@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title class="add-edition">EVL E$(edition) Voting</title>
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <link rel="stylesheet" type="text/css" href="style.css">
+    </head>
+    <div id="main-page">
+        <div class="col" id="outline">
+            <div class="centered">
+                <h1 class="add-edition">Edition $(edition) voting!</h1>
+            </div>
+            <div class="centered pad-top">
+                <p>To go to a version with dragging, click <a href="./index.html">here</a>.</p>
+            </div>
+            <div class="col pad-top centered">
+                <div class="horz center-full">
+                    <div id="point-list" class="col"></div>
+                    <ol class="sortable-list" id="song-list"></ol>
+                </div>
+            </div>
+            <div class="horz centered pad-top">
+                <div class="col centered">
+                    <div class="col">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" onchange="checkSubmittable()" oninput="checkSubmittable()" onpaste="checkSubmittable()" onkeypress="checkSubmittable()">
+                    </div>
+                    <div class="col pad-top">
+                        <label for="evl_id">Your wiki ID</label>
+                        <input type="text" id="evl_id">
+                    </div>
+                </div>
+                <div class="col centered">
+                    <div class="col">
+                        <label for="country_selector">Your country</label>
+                        <select id="country_selector" onchange="checkSubmittable()"></select>
+                    </div>
+                    <div class="col pad-top">
+                        <button onclick="sendVote()" id="submit" disabled>Submit vote</button>
+                        <p id="status">&#8203;</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="page-outline"></div>
+    </div>
+</html>
+<script src="data.js"></script>
+<script src="countries.js"></script>
+<script src="core.js"></script>
+<script src="dropdowns.js"></script>

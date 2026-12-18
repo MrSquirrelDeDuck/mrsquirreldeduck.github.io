@@ -1,0 +1,32 @@
+const EDITION_NUMBER = 28;
+// const POINT_RANGE = [12, 10, 10, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1];
+const POINT_RANGE = [12, 10, 8, 7, 6, 5, 4, 3, 2, 1];
+const SONG_LIST = [
+    {name:'Rattle That Lock',artist:'David Gilmour',country:'fr',submitter:'POM',code:'POM1'},
+    {name:'A Night on the Town',artist:'The Dear Hunter',country:'zf',submitter:'POM',code:'POM2'},
+    {name:'brand new chanel$',artist:'Slayyyter',country:'se',submitter:'POM',code:'POM3'},
+    {name:'Hey, Chappy.',artist:'Hatsune Miku & Kasane Teto',country:'il',submitter:'POM',code:'POM4'},
+    {name:'A Charlie Brown Christmas 1965',artist:'Charles M. Schulz',country:'aa',submitter:'POM',code:'POM5'},
+    {name:'A Different Kind of Happiness',artist:'Nothing But Thieves',country:'im',submitter:'POM',code:'POM6'},
+    {name:'Found God in a Tomato',artist:'Psychedelic Porn Crumpets',country:'au',submitter:'POM',code:'POM7'},
+    {name:'Первый ',artist:'[AMATORY]',country:'ru',submitter:'POM',code:'POM8'},
+    {name:'Labyrinth',artist:'Hiromi',country:'fm',submitter:'POM',code:'POM9'},
+    {name:'Typical Me',artist:'kroh',country:'vc',submitter:'POM',code:'POM10'},
+    {name:'Murders',artist:'ミラクルミュージカル',country:'jp',submitter:'POM',code:'POM11'},
+    {name:'gwen (riffed)',artist:'wilt',country:'pa',submitter:'POM',code:'POM12'},
+    {name:'Hemingway',artist:'girl in red',country:'no',submitter:'POM',code:'POM13'},
+    {name:'I\'ll sleep while you drive',artist:'Luvleelou',country:'vo',submitter:'POM',code:'POM14'},
+    {name:'SAME LA',artist:'Tiffany Day',country:'cn',submitter:'POM',code:'POM15'},
+    {name:'Saturday Nights',artist:'INOHA',country:'ph',submitter:'POM',code:'POM16'},
+    {name:'Earnest Rap',artist:'Lisa Gilroy',country:'us',submitter:'POM',code:'POM17'},
+    {name:'Televators',artist:'The Mars Volta',country:'br',submitter:'POM',code:'POM18'},
+    {name:'heal',artist:'driftcat',country:'vi',submitter:'POM',code:'POM19'},
+    {name:'Within Attraction',artist:'Yanni',country:'gr',submitter:'POM',code:'POM20'},
+    {name:'Somebody',artist:'Haken',country:'ki',submitter:'POM',code:'POM21'},
+    {name:'ballad of a homeschooled girl',artist:'Olivia Rodrigo',country:'zg',submitter:'POM',code:'POM22'},
+    {name:'God Only Knows',artist:'bitbreaker ft. Kasane Teto',country:'uk',submitter:'POM',code:'POM23'},
+    {name:'Hopes And Dreams',artist:'Toby Fox',country:'iq',submitter:'POM',code:'POM24'},
+    {name:'King Among Kittens',artist:'Moron Police',country:'tm',submitter:'POM',code:'POM25'},
+    {name:'IL MIO FUNERALE',artist:'Rose Villain',country:'it',submitter:'POM',code:'POM26'},
+    {name:'Goddess',artist:'Laufey',country:'is',submitter:'POM',code:'POM27'},
+]

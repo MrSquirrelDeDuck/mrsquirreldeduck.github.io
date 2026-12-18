@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+ol li {
+    list-style-type: none;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: #080808;
+    background: linear-gradient(90deg, rgba(76, 15, 84, 1) 0%, rgba(8, 8, 8, 1) 25%, rgba(8, 8, 8, 1) 75%, rgba(124, 27, 56, 1) 100%);
+}
+
+.horz {
+    display: flex;
+    flex-direction: row;
+}
+
+.col {
+    display: flex;
+    flex-direction: column;
+}
+
+.song-image {
+  height: 25px;
+  width: 25px;
+  pointer-events: none;
+  margin-right: 5px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.cont {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border: 1px solid white;
+  padding: 2px;
+}
+
+.centered {
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    justify-content: space-evenly;
+}
+
+.center-full {
+    text-align: center;
+    align-items: center;
+    align-content: center;
+    justify-content: center;
+}
+
+.pad-top {
+  padding-top: 20px;
+}
+
+#submit {
+  width: 120%;
+  height: 35px;
+  font-size: large;
+}
+
+/* #main-page {
+  padding: 10px;
+  border: 5px linear-gradient(315deg,rgba(255, 251, 227, 1) 0%, rgba(255, 129, 18, 1) 100%) solid;
+  border-radius: 50px;
+  color: white;
+} */
+
+#main-page {
+  margin: 75px 0;
+  color: white;
+}
+
+#page-outline {
+  color: #313149;
+  padding: 35px;
+  pointer-events: none;
+}
+#page-outline:before {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  padding: 5px;
+  background: linear-gradient(315deg, #9c20aa, #fb3570);
+  mask: 
+   linear-gradient(#000 0 0) exclude, 
+   linear-gradient(#000 0 0) content-box;
+}
+
+#outline {
+  border: 5px solid rgba(128, 64, 128, 0.5);
+  border-radius: 50px;
+  padding: 20px;
+  box-shadow: 0 0 10px rgba(128, 64, 128, 1);
+}
+
+.button-outer {
+  display: flex;
+  flex-direction: row;
+}
+
+.button-inner {
+  display: flex;
+  flex-direction: row;
+}
+
+select.dropdown-style {
+  color: white;
+  background-color: transparent;
+  border: 0px;
+}
+
+option.dropdown-style {
+  background-color: black;
+  border: 0px;
+}
+
+@media all and (max-width: 1100px)
+{
+  #outline {
+    zoom: 150%;
+  }
+  .item {
+    touch-action: none;
+  }
+  ol {
+    max-width: 90vw;
+  }
+  option.dropdown-style {
+    max-width: 100%;
+  }
+  select.dropdown-style {
+    max-width: 100%;
+  }
+}
