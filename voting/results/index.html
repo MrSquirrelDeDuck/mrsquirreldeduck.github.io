@@ -135,7 +135,6 @@
     }
     
     function b64Decode(b64) {
-        console.log(b64);
       const binary = atob(b64);
       const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
       return new TextDecoder().decode(bytes);
