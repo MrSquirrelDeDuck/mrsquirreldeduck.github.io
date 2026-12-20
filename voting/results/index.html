@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title id="title">EVL Results</title>
+        <link rel="icon" type="image/x-icon" href="favicon.ico">
+        <style>
+            body {
+                background-image: linear-gradient(45deg, #2C0051, #28004F, #5B1E8C, #28004F, #2C0051);
+                color: white;
+                position: relative;
+                height: 100px;
+            }
+            * {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+            .horz {
+                display: flex;
+                flex-direction: row;
+            }
+            .col {
+                display: flex;
+                flex-direction: column;
+            }
+            .centered {
+                align-items: center;
+                align-content: center;
+                text-align: center;
+            }
+            #flag-display {
+                font-size: 800%;
+                padding-right: 50px;
+            }
+            ul {
+                list-style-type: none;
+                columns: 3;
+            }
+            .song {
+                text-align: left;
+                align-items: flex-start;
+                margin-bottom: 5px;
+                background-color: #1D0035;
+                position: relative;
+            }
+            .songActive {
+                background-color: #540099;
+            }
+            .song-container {
+                display: flex;
+                justify-content: space-between;
+                flex-direction: row;
+                align-items: center;
+            }
+            .points {
+                text-align: right;
+                margin-right: 10px;
+                width: 40px;
+            }
+            .song-display {
+                margin-right: 20px;
+                margin-left: 10px;
+                font-family: monospace;
+            }
+            .thisPoints {
+                text-align: right;
+                margin-right: 10px;
+                aspect-ratio: unset;
+                padding-right: 2px;
+                white-space: pre;
+                font-family: monospace;
+                padding-top: 5px;
+                width: 30px;
+                text-align: center;
+                font-size: x-large;
+            }
+            .thisPointsActive {
+                background-color: #10001E;
+            }
+            .song-flag {
+                padding-left: 5px;
+            }
+            #voter-flag {
+                padding-right: 20px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="col centered">
+            <div class="col centered" id="input-div">
+                <h1>Results animator</h1>
+                <h3>In the box below, please input the results string,<br>
+                then click the load results button.</h3>
+                <input type="text" id="code-input">
+                <button onclick="getData();">Load results</button>
+                <p id="importStatus"></p>
+            </div>
+            <div class="col centered" id="scoreboard" style="display: none;">
+                <div>
+                    <h1><b><span id="edition-title">???</span></b></h1>
+                    <p>Note that ties are not resolved properly here since I was too lazy to make it do that.</p>
+                    <hr width="100%">
+                </div>
+                <div class="col centered">
+                    <div class="horz centered">
+                        <img id="voter-flag" height="50">
+                        <h1><b><span id="voter-name">???</span></b></h1>
+                    </div>
+                    <div>
+                        <h3 id="someones-calling">???</h3>
+                    </div>
+                </div>
+                <ul id="song-box"></ul>
+                <div>
+                    <button onclick="play();" id="play-button"><h1>Play results</h1></button>
+                </div>
+            </div>
+        </div>
+    </body>
+    <script>
+    var submissions = [];
+    var voters = [];
+    
+    // Internal value, can be changed in the console if you want.
+    // This will just have it skip directly to the end.
+    var skipTimeouts = false;
+    
+    function getFlag(string) {
+        return String.fromCodePoint(127397+string[0].toUpperCase().codePointAt()) + String.fromCodePoint(127397+string[1].toUpperCase().codePointAt())
+    }
+    
+    // https://dev.to/_d7eb1c1703182e3ce1782/how-to-encode-and-decode-base64-in-javascript-4bcj
+    function b64Encode(str) {
+      const bytes = new TextEncoder().encode(str);
+      const binary = String.fromCharCode(...bytes);
+      return btoa(binary);
+    }
+    
+    function b64Decode(b64) {
+        console.log(b64);
+      const binary = atob(b64);
+      const bytes = Uint8Array.from(binary, c => c.charCodeAt(0));
+      return new TextDecoder().decode(bytes);
+    }
+    
+    function parseData(string) {
+        const decoded = b64Decode(string);
+        const parsed = JSON.parse(decoded);
+        const editionName = b64Decode(parsed[0]);
+        document.getElementById("edition-title").innerText = editionName;
+        document.getElementById("title").innerText = editionName + " - EVL Results";
+    
+        submissions = parsed[1].map((value, index) => [b64Decode(value[0]), value[1], value[2]])
+        voters = parsed[2].map((value, index) => [b64Decode(value[0]), value[1], value[2]])
+    
+        submissions.forEach(makeSubmission);
+    }
+    
+    function makeSubmission(submissionData) {
+        const name = submissionData[0];
+        const country = submissionData[1];
+    
+        const li = document.createElement("li");
+        li.classList.add("song");
+    
+        const outsideDiv = document.createElement("div");
+        outsideDiv.classList.add("song-container");
+    
+        const nameDiv = document.createElement("div");
+        nameDiv.classList.add("centered")
+        nameDiv.classList.add("horz");
+
+        const flagImage = document.createElement("img");
+        flagImage.classList.add("song-flag")
+        flagImage.src = "flags/" + country + ".svg";
+        flagImage.height = 25;
+
+        const songTitle = document.createElement("h2");
+        songTitle.classList.add("song-display");
+        songTitle.innerText = name
+    
+        const pointsDiv = document.createElement("div");
+        pointsDiv.classList.add("horz");
+    
+        const thisPoints = document.createElement("h2");
+        thisPoints.classList.add("points");
+        thisPoints.classList.add("thisPoints");
+    
+        const totalPoints = document.createElement("h2");
+        totalPoints.classList.add("points");
+        totalPoints.innerText = 0;
+    
+        nameDiv.appendChild(flagImage);
+        nameDiv.appendChild(songTitle);
+        
+        pointsDiv.appendChild(thisPoints);
+        pointsDiv.appendChild(totalPoints);
+    
+        outsideDiv.appendChild(nameDiv)
+        outsideDiv.appendChild(pointsDiv)
+        
+        li.appendChild(outsideDiv);
+        document.getElementById("song-box").appendChild(li);
+    }
+    
+    function getSongName(element) {
+        return element.children[0].children[0].innerText
+    }
+    
+    function getSongPoints(element) {
+        return parseInt(element.children[0].children[1].children[1].innerText)
+    }
+    
+    function setupVoter(index) {
+        const voter = voters[index];
+        document.getElementById("voter-flag").src = "flags/" + voter[1] + ".svg";
+        document.getElementById("voter-name").innerText = voter[0].toUpperCase();
+        document.getElementById("someones-calling").innerText = "This is " + voter[0] + " calling.";
+    }
+    
+    function addPoints(songIndex, amount) {
+        const children = Array.from(document.getElementById("song-box").children);
+    
+        children.forEach((element, index) => {
+            if (getSongName(element) == submissions[songIndex][0]) {
+                element.children[0].children[1].children[0].innerText = amount;
+                element.children[0].children[1].children[1].innerText = getSongPoints(element) + amount;
+                element.children[0].children[1].children[0].classList.add("thisPointsActive");
+                element.classList.add("songActive");
+                element.classList.add("highlighter");
+            }
+        });
+    
+        document.getElementById("someones-calling").innerText = amount + " point" + (amount == 1 ? " goes" : "s go") + " to " + submissions[songIndex][0];
+        sortSongs();
+    }
+    
+    function sortSongs() {
+        const reset = "transition: transform 0.5s; transform: translate(0, 0);";
+    
+        function getTrans(index) {
+            return [beforeLeft[index] - afterLeft[index], beforeTop[index] - afterTop[index]];
+        }
+    
+        // https://getbutterfly.com/sorting-and-ordering-elements-based-on-data-attributes-with-vanilla-javascript/
+        const list = document.getElementById("song-box");
+        const items = [...list.children].sort((a, b) => (getSongPoints(a) == getSongPoints(b) ? 0 : getSongPoints(a) < getSongPoints(b) ? 1 : -1));
+    
+        var beforeLeft = items.map(element => element.offsetLeft);
+        var beforeTop = items.map(element => element.offsetTop);
+    
+        items.forEach(item => list.appendChild(item));
+    
+        var afterLeft = items.map(element => element.offsetLeft);
+        var afterTop = items.map(element => element.offsetTop);
+    
+        items.forEach((element, index) => {
+            var zIndex = 1;
+            if (element.classList.contains("highlighter")) {
+                element.classList.remove("highlighter");
+                zIndex = 5
+            }
+            trans = getTrans(index);
+            element.animate(
+                [{transform: "translateX(" + trans[0] + "px) translateY(" + trans[1] + "px)", zIndex: zIndex}, {transform: "translateY(0px) translateY(0px)", zIndex: zIndex}],
+                {duration: 1000, iterations: 1, easing: "ease-in-out"}
+            )
+        });
+    }
+    
+    function removeAllActive() {
+        Array.from(document.getElementById("song-box").children).forEach(element => {
+            if (element.classList.contains("songActive")) {
+                element.classList.remove("songActive");
+                element.children[0].children[1].children[0].classList.remove("thisPointsActive");
+                element.children[0].children[1].children[0].innerText = ""
+            }
+        });
+    }
+    
+    function revealIndex(index, persueNext = true) {
+        if (index == voters.length) {
+            // We're done with the regular votes.
+            // Now we gotta do the penalties.
+            document.getElementById("voter-flag").style.display = "none";
+            document.getElementById("voter-name").innerText = "PENALTIES";
+            document.getElementById("someones-calling").innerText = "Now it's time to see what penalties songs got!";
+            setTimeout(revealPenalty, 3000, submissions.length - 1)
+            return;
+        }
+    
+        const voter = voters[index];
+        setupVoter(index);
+    
+        const votes = voter[2];
+        const sortedVoteIndex = votes.map((vote, index) => [index, vote]).sort((a, b) => (a[1] == b[1] ? 0 : a[1] > b[1] ? 1 : -1));
+        
+        var timeOffset = 0;
+    
+        function getTimeout() {
+            return (skipTimeouts ? 0 : timeOffset * 3000 + 4000)
+        }
+    
+        sortedVoteIndex.forEach(element => {
+            if (element[1] == 12) {
+                setTimeout(() => {document.getElementById("someones-calling").innerText = "And finally..."}, getTimeout()),
+                timeOffset++;
+                setTimeout(addPoints, getTimeout(), element[0], element[1]),
+                timeOffset++;
+            }
+            else if (element[1] > 0) {
+                setTimeout(addPoints, getTimeout(), element[0], element[1]),
+                timeOffset++;
+            }
+        });
+        
+        setTimeout(() => {
+            document.getElementById("someones-calling").innerText = "That concludes the voting from " + voter[0] + ".";
+            removeAllActive();
+        }, getTimeout())
+        timeOffset++;
+    
+        if (persueNext) {
+            setTimeout(revealIndex, getTimeout(), index + 1, persueNext)
+        }
+    }
+
+    function revealPenalty(index) {
+        removeAllActive();
+        var hasFound = false
+
+        if (index >= 0) {
+            const songElement = document.getElementById("song-box").children[index]
+            const songName = getSongName(songElement);
+    
+            submissions.forEach((element, foundIndex) => {
+                if (songName == element[0]) {
+                    if (element[2] != 0) {
+                        document.getElementById("someones-calling").innerText = songName + " gets...";
+                        songElement.classList.add("songActive");
+                        setTimeout(() => {
+                            addPoints(foundIndex, element[2]);
+                            document.getElementById("someones-calling").innerText = element[2] + " point" + (element[2] == 1 ? "" : "s") + "!";
+                            setTimeout(revealPenalty, 3000, index - 1);
+                        }, 3000);
+                    } else {
+                        revealPenalty(index - 1);
+                    }
+                    hasFound = true;
+                    return;
+                }
+            });
+            
+            if (hasFound) {
+                return;
+            }
+        }
+
+        document.getElementById("voter-flag").style.display = "none";
+        document.getElementById("voter-name").innerText = "COMPLETION!";
+        document.getElementById("someones-calling").innerText = "That's all of the results!";
+    }
+    
+    function play() {
+        document.getElementById("play-button").style.display = "none";
+        setTimeout(revealIndex, 1000, 0, true);
+    }
+    
+    function getData() {
+        try {
+            const code = document.getElementById("code-input").value;
+            parseData(code);
+            document.getElementById("input-div").style.display = "none";
+            document.getElementById("scoreboard").style.display = "";
+        } catch (e) {
+            document.getElementById("importStatus").innerText = "Oh nor, something went wrong. Make sure you copy and pasted it properly.";
+            throw e;
+        }
+    }
+    </script>
+</html>
