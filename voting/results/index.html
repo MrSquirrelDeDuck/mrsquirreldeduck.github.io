@@ -96,7 +96,7 @@
             <div class="col centered" id="scoreboard" style="display: none;">
                 <div>
                     <h1><b><span id="edition-title">???</span></b></h1>
-                    <p>Note that ties are not resolved properly here since I was too lazy to make it do that.</p>
+                    <p>Ties are hopefully resolved properly, but I am not confident in my code.</p>
                     <hr width="100%">
                 </div>
                 <div class="col centered">
@@ -147,7 +147,7 @@
         document.getElementById("edition-title").innerText = editionName;
         document.getElementById("title").innerText = editionName + " - EVL Results";
     
-        submissions = parsed[1].map((value, index) => [b64Decode(value[0]), value[1], value[2]])
+        submissions = parsed[1].map((value, index) => [b64Decode(value[0]), value[1], value[2], 0n]) // name, country, penalty, iterative tiebreaker (as a bigint)
         voters = parsed[2].map((value, index) => [b64Decode(value[0]), value[1], value[2]])
     
         submissions.forEach(makeSubmission);
@@ -164,17 +164,17 @@
         outsideDiv.classList.add("song-container");
     
         const nameDiv = document.createElement("div");
-        nameDiv.classList.add("centered")
+        nameDiv.classList.add("centered");
         nameDiv.classList.add("horz");
 
         const flagImage = document.createElement("img");
-        flagImage.classList.add("song-flag")
+        flagImage.classList.add("song-flag");
         flagImage.src = "flags/" + country + ".svg";
         flagImage.height = 25;
 
         const songTitle = document.createElement("h2");
         songTitle.classList.add("song-display");
-        songTitle.innerText = name
+        songTitle.innerText = name;
     
         const pointsDiv = document.createElement("div");
         pointsDiv.classList.add("horz");
@@ -193,8 +193,8 @@
         pointsDiv.appendChild(thisPoints);
         pointsDiv.appendChild(totalPoints);
     
-        outsideDiv.appendChild(nameDiv)
-        outsideDiv.appendChild(pointsDiv)
+        outsideDiv.appendChild(nameDiv);
+        outsideDiv.appendChild(pointsDiv);
         
         li.appendChild(outsideDiv);
         document.getElementById("song-box").appendChild(li);
@@ -207,6 +207,17 @@
     function getSongPoints(element) {
         return parseInt(element.children[0].children[1].children[1].innerText)
     }
+
+    function getSongTiebreaker(findElement) {
+        var outerReturn = null;
+        const songName = getSongName(findElement);
+        submissions.forEach((element, foundIndex) => {
+            if (songName == element[0]) {
+                outerReturn = element[3];
+            }
+        })
+        return outerReturn;
+    }
     
     function setupVoter(index) {
         const voter = voters[index];
@@ -216,7 +227,12 @@
     }
     
     function addPoints(songIndex, amount) {
+        if (amount == 0) {
+            return;
+        }
+
         const children = Array.from(document.getElementById("song-box").children);
+        submissions[songIndex][3] += 2n ** (5n * BigInt((Math.abs(2*amount)+amount-Math.abs(amount-8)+4)/4));
     
         children.forEach((element, index) => {
             if (getSongName(element) == submissions[songIndex][0]) {
@@ -241,7 +257,9 @@
     
         // https://getbutterfly.com/sorting-and-ordering-elements-based-on-data-attributes-with-vanilla-javascript/
         const list = document.getElementById("song-box");
-        const items = [...list.children].sort((a, b) => (getSongPoints(a) == getSongPoints(b) ? 0 : getSongPoints(a) < getSongPoints(b) ? 1 : -1));
+        const items = [...list.children].sort((a, b) => (
+            getSongPoints(b) - getSongPoints(a) || Number(getSongTiebreaker(b) - getSongTiebreaker(a))
+        ));
     
         var beforeLeft = items.map(element => element.offsetLeft);
         var beforeTop = items.map(element => element.offsetTop);
@@ -257,7 +275,7 @@
                 element.classList.remove("highlighter");
                 zIndex = 5
             }
-            trans = getTrans(index);
+            trans = getTrans(index); // hehe trans
             element.animate(
                 [{transform: "translateX(" + trans[0] + "px) translateY(" + trans[1] + "px)", zIndex: zIndex}, {transform: "translateY(0px) translateY(0px)", zIndex: zIndex}],
                 {duration: 1000, iterations: 1, easing: "ease-in-out"}
@@ -327,7 +345,7 @@
         var hasFound = false
 
         if (index >= 0) {
-            const songElement = document.getElementById("song-box").children[index]
+            const songElement = document.getElementById("song-box").children[index];
             const songName = getSongName(songElement);
     
             submissions.forEach((element, foundIndex) => {
